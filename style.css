@@ -1,0 +1,119 @@
+
+@font-face {
+    font-family: 'mountains_of_christmasregular';
+    src: url('https://s3-us-west-2.amazonaws.com/s.cdpn.io/35984/mountainsofchristmas-webfont.woff2') format('woff2'),
+         url('https://s3-us-west-2.amazonaws.com/s.cdpn.io/35984/mountainsofchristmas-webfont.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+
+}
+body {
+  background-color:#151522;
+  overflow: hidden;
+    display: flex;
+  align-items: center;
+  justify-content: center; 
+}
+
+body,
+html {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+
+svg{
+  width:90%;
+  height:90%;
+  visibility:hidden;
+ 
+}
+
+.sparkle{
+  /* mix-blend-mode:luminosity */
+}
+#endMessage {
+  font-family: mountains_of_christmasregular;
+  font-size: 2rem;
+  text-anchor: middle;
+  text-align: center;
+  fill: #FFFFFF;
+  color: #FFFFFF;
+  opacity:0;
+  letter-spacing: 1px;
+  margin : 2;
+  
+}
+a {
+  color: white;
+  text-decoration: underline dotted #FFFFFF;
+}
+a:visited {
+  color: red;
+  
+}
+
+/* ===== Letter Modal ===== */
+#letterOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  z-index: 999;
+}
+
+#letterOverlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+#letterBox {
+  background: #fffaf2;
+  padding: 30px 35px;
+  width: min(90%, 420px);
+  border-radius: 12px;
+  font-family: 'Dancing Script', cursive;
+  color: #5a3e2b;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  animation: popIn 0.4s ease;
+}
+
+#letterBox h2 {
+  margin-top: 0;
+  font-size: 2rem;
+}
+
+#letterBox p {
+  font-size: 1.2rem;
+  line-height: 1.6;
+}
+
+@keyframes popIn {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Make end message clickable */
+.endMessage.clickable {
+  cursor: pointer;
+  display: inline-block;
+  padding: 10px 24px;
+  border: 2px dashed white;
+  border-radius: 10px;
+  color: white;
+  font-size: 1.8rem;
+  background: rgba(0,0,0,0.3);
+}
